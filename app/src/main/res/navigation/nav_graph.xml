@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/HomePage">
+
+    <fragment
+        android:id="@+id/HomePage"
+        android:name="com.example.mycalculator.FirstFragment"
+        android:label="@string/first_fragment_label"
+        tools:layout="@layout/home_page">
+
+        <action
+            android:id="@+id/action_HomePage_to_BasicCalc"
+            app:destination="@id/BasicCalc" />
+        <action
+            android:id="@+id/action_HomePage_to_scientificCalculator"
+            app:destination="@id/scientificCalc" />
+    </fragment>
+    <fragment
+        android:id="@+id/BasicCalc"
+        android:name="com.example.mycalculator.BasicCalculator"
+        android:label="@string/second_fragment_label"
+        tools:layout="@layout/basic_calculator">
+
+        <action
+            android:id="@+id/action_BasicCalc_to_HomePage"
+            app:destination="@id/HomePage" />
+        <action
+            android:id="@+id/action_BasicCalc_to_scientificCalculator"
+            app:destination="@id/scientificCalc" />
+    </fragment>
+    <fragment
+        android:id="@+id/scientificCalc"
+        android:name="com.example.mycalculator.ScientificCalculator"
+        android:label="Scientific Calculator"
+        tools:layout="@layout/fragment_scientific_calculator" >
+        <action
+            android:id="@+id/action_scientificCalculator_to_HomePage"
+            app:destination="@id/HomePage" />
+        <action
+            android:id="@+id/action_scientificCalculator_to_BasicCalc"
+            app:destination="@id/BasicCalc" />
+    </fragment>
+</navigation>
